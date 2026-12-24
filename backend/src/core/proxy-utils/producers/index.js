@@ -38,6 +38,8 @@ export default {
     Mihomo: ClashMeta_Producer(),
     uri: URI_Producer(),
     URI: URI_Producer(),
+    yamabiko: URI_Producer(),
+    Yamabiko: URI_Producer(),
     v2: V2Ray_Producer(),
     v2ray: V2Ray_Producer(),
     V2Ray: V2Ray_Producer(),

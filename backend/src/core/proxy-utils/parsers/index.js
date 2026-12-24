@@ -38,6 +38,7 @@ import {
 } from '../ech-utils';
 import { normalizeVmessSecurity } from '../vmess-security';
 import { SNELL_V6_MODES } from '../snell';
+import { isTsubasaURI, parseTsubasaURI } from '../tsubasa';
 
 function splitURIFragment(raw) {
     const [__, content, fragment] = /^(.*?)(?:#(.*?))?$/.exec(raw);
@@ -3286,6 +3287,7 @@ function isIP(ip) {
 export default [
     URI_PROXY(),
     URI_Naive(),
+    { name: 'URI Tsubasa Parser', test: isTsubasaURI, parse: parseTsubasaURI },
     URI_SOCKS(),
     URI_SS(),
     URI_SSR(),

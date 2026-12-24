@@ -156,7 +156,7 @@ Push URLs may contain secrets: treat `SUB_STORE_PUSH_SERVICE` as privileged conf
 
   example: `socks5+tls://user:pass@ip:port#name`
 
-- [x] URI(AnyTLS, SOCKS, SS, SSR, VMess, VLESS, Trojan, Hysteria, Hysteria 2, TUIC v5, WireGuard, mieru, NaiveProxy)
+- [x] URI(AnyTLS, SOCKS, SS, SSR, VMess, VLESS, Trojan, Hysteria, Hysteria 2, TUIC v5, WireGuard, mieru, NaiveProxy, Tsubasa)
   > NaiveProxy links use `naive+https://` or `naive+quic://`. The default port is 443.
   > Please note, HTTP(s) does not have a standard URI format, so it is not supported. Please use other formats.
 - [x] Clash Proxies YAML
@@ -186,6 +186,11 @@ Deprecated(The frontend doesn't show it, but the backend still supports it, with
 - [x] sing-box
 - [x] V2Ray
 - [x] V2Ray URI
+- [x] [Yamabiko](https://github.com/AFK-in-RL/yamabiko) (Tsubasa)
+
+Tsubasa links can be entered directly or imported from a plaintext or Base64 subscription. Use `?target=Yamabiko` on a Sub-Store subscription or collection URL to export only `tsubasa://` links. Sub-Store also selects this format automatically for Yamabiko's User-Agent. Use `?target=URI` to export links for multiple protocols together.
+
+For Concord builds with a Tsubasa outbound, the [Concord file script example](scripts/concord-tsubasa-file.js) combines regular Clash nodes and compatible Tsubasa nodes in one YAML profile. The Tsubasa server must use wire protocol v2 with `-streams` enabled.
 
 For NaiveProxy (`type: naive`), use `protocol: quic` or `quic: true` to select HTTP/3. HTTPS is the default. If both fields are present, `protocol` takes precedence.
 

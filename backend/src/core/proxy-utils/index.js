@@ -28,6 +28,7 @@ import PROXY_PRODUCERS from './producers';
 import PROXY_PARSERS from './parsers';
 import { LOON_TROJAN_GRPC_H2C } from './loon-grpc';
 import { getNaiveProtocol } from './naive';
+import { isTsubasaURI } from './tsubasa';
 import $ from '@/core/app';
 import { FILES_KEY, MODULES_KEY } from '@/constants';
 import { findByName } from '@/utils/database';
@@ -108,7 +109,9 @@ function parse(raw) {
         }
 
         if (!success) {
-            $.error(`Failed to parse line: ${line}`);
+            $.error(
+                `Failed to parse line: ${isTsubasaURI(line) ? 'tsubasa://[redacted]' : line}`,
+            );
         }
     }
     return proxies.filter((proxy) => {
@@ -452,6 +455,15 @@ function produce(proxies, targetPlatform, type, opts = {}) {
 
     // filter unsupported proxies
     proxies = proxies.filter((proxy) => {
+        if (normalizedTarget === 'yamabiko' && proxy.type !== 'tsubasa') {
+            return false;
+        }
+        if (
+            proxy.type === 'tsubasa' &&
+            !['yamabiko', 'uri', 'json'].includes(normalizedTarget)
+        ) {
+            return false;
+        }
         if (!supportsTrustTunnelClientRandomOptions(proxy, targetPlatform)) {
             return false;
         }

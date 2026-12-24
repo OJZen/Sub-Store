@@ -277,6 +277,23 @@ describe('download routes', function () {
         $.notify = () => {};
     });
 
+    it('exports Yamabiko subscriptions by target and User-Agent', async function () {
+        const tsubasa = 'tsubasa://pw@tunnel.example:15300#Tsubasa';
+        state[SUBS_KEY][0].content = `${VLESS_WS}\n${tsubasa}`;
+
+        for (const request of [
+            requestDownloadSubscription,
+            requestDownloadCollection,
+        ]) {
+            const explicit = await request({ target: 'Yamabiko' });
+            const detected = await request({}, { 'user-agent': 'yamabiko' });
+            expect(explicit.statusCode).to.equal(200);
+            expect(detected.statusCode).to.equal(200);
+            expect(explicit.sent).to.equal(tsubasa);
+            expect(detected.sent).to.equal(tsubasa);
+        }
+    });
+
     it('uses truthiness for subscription noFlow query values', async function () {
         state[SUBS_KEY][0].subUserinfo =
             'upload=1; download=2; total=3; expire=4';

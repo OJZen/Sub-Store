@@ -32,6 +32,8 @@ export function getPlatformFromUserAgent({ ua, UA, accept }) {
         return 'Shadowrocket';
     } else if (UA.indexOf('Stash') !== -1) {
         return 'Stash';
+    } else if (ua === 'yamabiko' || ua.startsWith('yamabiko/')) {
+        return 'Yamabiko';
     } else if (
         ua === 'meta' ||
         (ua.indexOf('clash') !== -1 && ua.indexOf('meta') !== -1) ||

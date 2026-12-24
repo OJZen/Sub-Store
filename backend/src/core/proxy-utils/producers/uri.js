@@ -20,6 +20,7 @@ import {
     buildXrayEchFieldsFromMihomo,
 } from '../ech-utils';
 import { normalizeVmessSecurity } from '../vmess-security';
+import { produceTsubasaURI } from '../tsubasa';
 
 function toStringHeaderMap(headers, { excludeHost = false } = {}) {
     if (!isPlainObject(headers)) {
@@ -809,6 +810,8 @@ function vless(proxy) {
 export default function URI_Producer() {
     const type = 'SINGLE';
     const produce = (proxy) => {
+        if (proxy.type === 'tsubasa') return produceTsubasaURI(proxy);
+
         let result = '';
         delete proxy.subName;
         delete proxy.collectionName;
